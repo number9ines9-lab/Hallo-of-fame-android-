@@ -214,28 +214,46 @@ class MainActivity : Activity() {
     private fun showHome() {
         currentScreen = "HOME"
         content.removeAllViews()
+        content.addView(label("GOOD EVENING", 11f, blue, true))
+        content.addView(heading("Welcome back."))
+        content.addView(label("Your music deserves a better stage.", 14f, muted))
 
-        content.addView(heading("Welcome back"))
-        content.addView(
-            label("Your personal music experience starts here.",
-                14f, muted)
-        )
+        val hero = panelCard().apply {
+            background = GradientDrawable(
+                GradientDrawable.Orientation.TL_BR,
+                intArrayOf(Color.rgb(10, 48, 92), Color.rgb(12, 18, 38), Color.rgb(30, 12, 55))
+            ).apply { cornerRadius = 28f }
+            setPadding(20, 22, 20, 20)
+        }
+        hero.addView(label("HALL OF FAME  /  MUSIC", 11f, Color.rgb(105, 190, 255), true))
+        hero.addView(label("YOUR SOUND.\\nYOUR UNIVERSE.", 28f, white, true))
+        hero.addView(label("A home for every track, every mood and every moment.", 14f, Color.rgb(205, 216, 235)))
+        addButton(hero, "＋  ADD YOUR MUSIC") { openAudioPicker() }
+        content.addView(hero)
 
-        val feature = panelCard()
-        feature.addView(label("YOUR MUSIC", 12f, blue, true))
-        feature.addView(label("Every song. One place.", 20f, white, true))
-        feature.addView(
-            label("Listen to your collection with your own sound.",
-                13f, muted)
-        )
-        addButton(feature, "CHOOSE MUSIC") { openAudioPicker() }
-        addButton(feature, "OPEN MUSIC LIBRARY") { showLibrary() }
-        content.addView(feature)
+        content.addView(heading("YOUR PLAYER"))
+        val now = panelCard().apply {
+            background = GradientDrawable(
+                GradientDrawable.Orientation.LEFT_RIGHT,
+                intArrayOf(Color.rgb(20, 28, 48), Color.rgb(10, 16, 30))
+            ).apply { cornerRadius = 22f }
+            setPadding(16, 16, 16, 16)
+        }
+        now.addView(label("NOW PLAYING", 10f, blue, true))
+        now.addView(label(currentTitle, 17f, white, true))
+        now.addView(label(if (mediaController?.isPlaying == true) "PLAYING NOW" else "READY WHEN YOU ARE", 12f, muted))
+        addButton(now, "OPEN PLAYER") { showNowPlaying() }
+        content.addView(now)
 
-        content.addView(heading("Explore"))
-        addButton(content, "NOW PLAYING") { showNowPlaying() }
-        addButton(content, "SOUND STUDIO") { showStudio() }
-        addButton(content, "SETTINGS") { showSettings() }
+        content.addView(heading("EXPLORE"))
+        val shortcuts = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER
+        }
+        addNavButton(shortcuts, "LIBRARY") { showLibrary() }
+        addNavButton(shortcuts, "STUDIO") { showStudio() }
+        content.addView(shortcuts)
+        content.addView(label("Built for listening, not just scrolling.", 12f, muted))
     }
 
     private fun showLibrary() {
@@ -259,29 +277,38 @@ class MainActivity : Activity() {
     private fun showNowPlaying() {
         currentScreen = "NOW_PLAYING"
         content.removeAllViews()
-
+        content.addView(label("THE LISTENING ROOM", 11f, blue, true))
         content.addView(heading("Now Playing"))
 
         val artworkPanel = panelCard().apply {
             gravity = Gravity.CENTER
-            setPadding(20, 50, 20, 50)
+            background = GradientDrawable(
+                GradientDrawable.Orientation.TL_BR,
+                intArrayOf(Color.rgb(0, 105, 190), Color.rgb(24, 28, 72), Color.rgb(8, 10, 20))
+            ).apply { cornerRadius = 30f }
+            setPadding(20, 54, 20, 54)
         }
-
-        artworkPanel.addView(
-            label("HALL OF FAME", 24f, blue, true)
-        )
-        artworkPanel.addView(
-            label("MUSIC PLAYER", 12f, muted)
-        )
+        artworkPanel.addView(label("H", 88f, white, true))
+        artworkPanel.addView(label("HALL OF FAME", 13f, Color.rgb(190, 220, 255), true))
         content.addView(artworkPanel)
+        content.addView(label(currentTitle, 21f, white, true))
+        content.addView(label("LOCAL AUDIO  •  YOUR COLLECTION", 10f, muted, true))
 
-        content.addView(label(currentTitle, 19f, white, true))
-        content.addView(label("Your selected music", 13f, muted))
-
-        addButton(content, "PLAY / PAUSE") { togglePlayback() }
-        addButton(content, "CHOOSE ANOTHER SONG") {
-            openAudioPicker()
+        val controls = panelCard().apply {
+            background = GradientDrawable(
+                GradientDrawable.Orientation.LEFT_RIGHT,
+                intArrayOf(Color.rgb(17, 25, 43), Color.rgb(10, 15, 28))
+            ).apply { cornerRadius = 22f }
+            setPadding(16, 14, 16, 14)
         }
+        controls.addView(label(if (mediaController?.isPlaying == true) "NOW PLAYING" else "READY TO PLAY", 11f, blue, true))
+        addButton(controls, if (mediaController?.isPlaying == true) "PAUSE" else "PLAY") {
+            togglePlayback()
+            showNowPlaying()
+        }
+        addButton(controls, "CHOOSE ANOTHER TRACK") { openAudioPicker() }
+        content.addView(controls)
+        content.addView(label("Playback remains powered by AndroidX Media3.", 12f, muted))
     }
 
     private fun showStudio() {
