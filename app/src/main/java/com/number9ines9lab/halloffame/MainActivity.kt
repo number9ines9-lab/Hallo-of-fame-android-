@@ -70,7 +70,7 @@ class MainActivity : Activity() {
     private fun buildInterface() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(background)
+            setBackgroundColor(Color.rgb(5,8,18))
             setPadding(18, 22, 18, 12)
         }
 
